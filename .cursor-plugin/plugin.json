@@ -2,7 +2,7 @@
   "name": "legal-data-hunter",
   "displayName": "Legal Data Hunter",
   "version": "1.0.0",
-  "description": "Worldwide open-source legal database: search 90M+ laws, judgments and doctrine documents from 236 jurisdictions, each linked to its official source.",
+  "description": "Worldwide open-source legal database: search laws, court decisions and official doctrine, each linked to its official source.",
   "author": {
     "name": "Legal Data Hunter, Inc."
   },

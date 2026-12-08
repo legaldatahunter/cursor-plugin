@@ -2,7 +2,7 @@
 
 > load: on-demand
 
-The Legal Data Hunter MCP provides access to 86M+ legal documents across 230+ jurisdictions (1,700+ sources). It covers case law, legislation, and doctrine. Use these tools for single-jurisdiction and multi-jurisdictional research alike.
+The Legal Data Hunter MCP provides access to legal documents from jurisdictions worldwide. It covers case law, legislation, and doctrine. Use these tools for single-jurisdiction and multi-jurisdictional research alike.
 
 ## Core tools
 
@@ -72,7 +72,7 @@ Step 4 — Re-run search() with correct source + filters
 **Example — weak results on German administrative law:**
 ```
 # Initial search(query="Verwaltungsrecht Ermessen", country=["DE"]) → mixed, unfocused results
-# Step 1: discover_countries() → DE has 480k+ documents, coverage is fine
+# Step 1: discover_countries() → DE coverage is fine
 # Step 2: discover_sources(country_code="DE") →
 #   reveals DE/BVerwG (Bundesverwaltungsgericht, tier 1, administrative),
 #   DE/VGH-Bayern (Bavarian admin appeals, tier 2), DE/OVG-NRW (NRW, tier 2)

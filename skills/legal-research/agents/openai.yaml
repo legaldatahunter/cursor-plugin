@@ -1,6 +1,6 @@
 interface:
   display_name: "Legal Research"
-  short_description: "Research statutes, case law and doctrine across 230+ jurisdictions with verified citations"
+  short_description: "Research statutes, case law and doctrine across jurisdictions with verified citations"
   default_prompt: "Use $legal-research to research this legal question across the relevant jurisdictions and cite every authority with a verified link."
 
 policy:

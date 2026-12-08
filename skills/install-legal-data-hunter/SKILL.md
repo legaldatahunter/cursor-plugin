@@ -6,7 +6,7 @@ allowed-tools: Bash Read Write
 
 # Install Legal Data Hunter
 
-Install the Legal Data Hunter MCP server and verify the connection. Legal Data Hunter provides access to 86M+ legal documents across 230+ jurisdictions (case law, legislation, and official doctrine) via hybrid semantic + keyword search. The endpoint is `https://legaldatahunter.com/mcp` (Streamable HTTP).
+Install the Legal Data Hunter MCP server and verify the connection. Legal Data Hunter provides access to legal documents from jurisdictions worldwide (case law, legislation, and official doctrine) via hybrid semantic + keyword search. The endpoint is `https://legaldatahunter.com/mcp` (Streamable HTTP).
 
 ## Step 1: Detect environment and install
 
@@ -49,7 +49,7 @@ Confirm the MCP server is connected: reconnect MCP servers in the client and che
 
 | Tool | Purpose |
 |------|---------|
-| `discover_countries()` | List all 230+ indexed jurisdictions with document counts |
+| `discover_countries()` | List all indexed jurisdictions with document counts |
 | `discover_sources(country)` | List available sources for a country (e.g. `"FR"`, `"DE"`, `"EU"`) |
 | `search(query, ...)` | Hybrid semantic + keyword search across jurisdictions |
 | `resolve_reference(citation)` | Look up a specific citation: ECLI, CELEX, article number, case number |
