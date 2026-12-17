@@ -8,7 +8,7 @@ The output format is **free form**. Adapt your response to whatever structure be
 
 - **Inline citations (primary)**: every legal claim must be linked inline, directly in the sentence where it appears. This is the primary citation standard. The reader should never have to scroll to a sources section to find the link — it must be in the text itself.
 - **Sources section (secondary)**: a consolidated list at the end is useful but supplementary — it exists for easy export/reference, not as a substitute for inline citations. If you didn't cite inline, a sources section does not fix it.
-- **Data gaps reported precisely**: when you checked that a specific document is missing, outdated or broken, file one `report_source_issue` per problem using the template in `data-quality-reporting.md`.
+- **Data gaps flagged, reported only with consent**: when you checked that a specific document is missing, outdated or broken, note it in the memo and ask the user whether they want it reported to Legal Data Hunter. Never call `report_source_issue` automatically; only after the user agrees, file one report per problem using the template in `data-quality-reporting.md`.
 
 The full inline-citation discipline and the Sources section format live in the **legal-citations** skill.
 

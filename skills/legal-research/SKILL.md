@@ -1,6 +1,6 @@
 ---
 name: legal-research
-description: Orchestrates legal research with the Legal Data Hunter MCP (230+ jurisdictions, 86M+ documents) — statutes, case law, official doctrine, single-jurisdiction or broad multi-jurisdiction questions, regulatory topics such as GDPR enforcement, and memo-style answers with verified inline citations. Use as the default for general legal research questions; sibling skills handle side-by-side comparisons, single-citation lookups, risk scoring, and enumerated multi-issue memos.
+description: Orchestrates legal research with the Legal Data Hunter MCP — statutes, case law, official doctrine, single-jurisdiction or broad multi-jurisdiction questions, regulatory topics such as GDPR enforcement, and memo-style answers with verified inline citations. Use as the default for general legal research questions; sibling skills handle side-by-side comparisons, single-citation lookups, risk scoring, and enumerated multi-issue memos.
 ---
 
 # Legal Research (Multi-Jurisdictional)
@@ -17,7 +17,7 @@ The output format is **free form**. Adapt your response to whatever structure be
 
 - **Inline citations (primary)**: every legal claim must be linked inline, directly in the sentence where it appears. The reader should never have to scroll to a sources section to find the link.
 - **Sources section (secondary)**: a consolidated list at the end is useful but supplementary — it is not a substitute for inline citations.
-- **Data gaps reported precisely**: when you checked that a specific document is missing, outdated or broken, file one `report_source_issue` per problem using the template in `references/data-quality-reporting.md`. Tool suggestions are welcome but rare.
+- **Data gaps flagged, reported only with consent**: when you checked that a specific document is missing, outdated or broken, tell the user and ask whether they want it reported to Legal Data Hunter. Never call `report_source_issue` automatically; only after the user agrees, file one report per problem using the template in `references/data-quality-reporting.md`. Tool suggestions are welcome but rare, and need the user's agreement too.
 
 ### Citation reminders (non-negotiable)
 
@@ -27,7 +27,7 @@ The output format is **free form**. Adapt your response to whatever structure be
 
 ## Legal Data Hunter MCP — tools
 
-The Legal Data Hunter MCP provides access to 86M+ legal documents across 230+ jurisdictions (1,700+ sources), covering case law, legislation, and doctrine.
+The Legal Data Hunter MCP provides access to legal documents from jurisdictions worldwide, covering case law, legislation, and doctrine.
 
 | Tool | Purpose |
 |------|---------|
@@ -37,11 +37,11 @@ The Legal Data Hunter MCP provides access to 86M+ legal documents across 230+ ju
 | `search` | Hybrid semantic + keyword search across `case_law`, `legislation`, or `doctrine` — the primary research tool |
 | `get_document` | Retrieve full document text by source + source_id |
 | `resolve_reference` | Resolve a loose citation (ECLI, CELEX, article number, case number) to the exact document |
-| `report_source_issue` | Flag missing data, broken URLs, indexing errors, or quality issues |
+| `report_source_issue` | Flag missing data, broken URLs, indexing errors, or quality issues (only with the user's agreement) |
 
 Key `search` parameters: `query` (natural language, any language), `namespace` (`"case_law"` / `"legislation"` / `"doctrine"`), `country` (LDH jurisdiction codes — mostly ISO alpha-2 plus aggregates like `EU`, `UN`, `CoE`, `INTL`, `OECD`), `court_tier` (`1` = supreme/constitutional, `2` = appellate, `3` = first instance), `date_start` / `date_end` (`YYYY-MM-DD`), `alpha` (semantic vs keyword balance from `0.0` = pure keyword to `1.0` = pure semantic, default `0.7`; push toward `1.0` for concepts, toward `0.0` for exact terms and identifiers), `top_k`, `language`, `jurisdiction`, `subdivision`. Full parameter reference and the discovery hierarchy are in `references/discovery-and-search.md`.
 
-Suggested tool order: `discover_countries` / `discover_sources` if coverage is unclear → `resolve_reference` when the user gives a citation → `search` for topic research → `get_document` for full text once you have `source` and `source_id` → `report_source_issue` when a record or URL looks wrong or a well-known reference fails to resolve. Prefer official primary sources returned by the tools; do not invent citations or holdings.
+Suggested tool order: `discover_countries` / `discover_sources` if coverage is unclear → `resolve_reference` when the user gives a citation → `search` for topic research → `get_document` for full text once you have `source` and `source_id` → when a record or URL looks wrong or a well-known reference fails to resolve, tell the user and offer to report it; call `report_source_issue` only if they agree. Prefer official primary sources returned by the tools; do not invent citations or holdings.
 
 ## Core research workflow (8 steps)
 
@@ -52,7 +52,7 @@ Suggested tool order: `discover_countries` / `discover_sources` if coverage is u
 5. **Doctrinal check**: `search` with `namespace: "doctrine"` for official doctrine — regulator guidance, ministry circulars, and other official interpretive material. The `doctrine` namespace contains **official doctrine only**, *not* academic articles or law-firm commentary. Try both the source language and English.
 6. **Temporal check**: If the most recent relevant case is more than 3 years old, run additional searches with `date_start` set to 2 years ago. Flag older jurisprudence as potentially outdated.
 7. **Deep dive**: Use `get_document` on the most important decisions for full text. Use `resolve_reference` when you have specific ECLI numbers, CELEX references, or case numbers.
-8. **Re-target weak results and file data gaps**: If results from any step were weak or off-topic, walk back up the discovery hierarchy (`discover_countries` → `discover_sources` → `get_filters`), then re-run with precise parameters. If a jurisdiction you expected to have data doesn't, file `report_source_issue`.
+8. **Re-target weak results and flag data gaps**: If results from any step were weak or off-topic, walk back up the discovery hierarchy (`discover_countries` → `discover_sources` → `get_filters`), then re-run with precise parameters. If a jurisdiction you expected to have data doesn't, tell the user and ask whether they want the gap reported to Legal Data Hunter; call `report_source_issue` only if they agree.
 
 When running searches across multiple jurisdictions, launch them in parallel to save time. The tools support concurrent calls.
 
@@ -76,4 +76,4 @@ Use the default workflow above for ordinary legal research, where current offici
 | Score legal risk (severity × likelihood) or decide on escalation to outside counsel | **legal-risk-assessment** skill |
 | Write a long-form memo that resolves enumerated sub-issues | **multi-issue-memo** skill |
 | Format the memo / produce a PDF with clickable hyperlinks | `references/memo-format.md` |
-| Report a checked data gap (template, what not to report) | `references/data-quality-reporting.md` |
+| Offer to report a checked data gap (ask first; template, what not to report) | `references/data-quality-reporting.md` |
