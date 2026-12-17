@@ -55,7 +55,7 @@ Confirm the MCP server is connected: reconnect MCP servers in the client and che
 | `resolve_reference(citation)` | Look up a specific citation: ECLI, CELEX, article number, case number |
 | `get_document(id)` | Retrieve the full text of a document by ID |
 | `get_filters()` | List available filter options (courts, document types, date ranges) |
-| `report_source_issue(...)` | Report a problem with a data source or request a new one |
+| `report_source_issue(...)` | Report a problem with a data source or request a new one (only with the user's agreement) |
 
 ## Step 4: Getting started
 
@@ -84,7 +84,7 @@ Once connected, here are useful first queries to try:
 - **Cross-reference**: Search one jurisdiction, then use the same query in another to compare legal approaches across borders.
 - **Citation chains**: Use `resolve_reference()` to find a law, then `search()` with that law's name to find all court decisions that cite it.
 - **Filters narrow results**: Call `get_filters()` first to see what filter options are available, then pass them to `search()`.
-- **Missing a source?** Use `report_source_issue()` to request a new legal source or report a problem.
+- **Missing a source?** Tell the user about the gap and ask whether they want it reported to Legal Data Hunter; call `report_source_issue()` to request a new legal source or report a problem only after they agree.
 
 ## Links
 

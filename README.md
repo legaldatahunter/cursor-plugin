@@ -45,9 +45,9 @@ There's a free tier; see current plans at https://legaldatahunter.com/pricing.
 
 ## For reviewers
 
-Anyone can create a free account at https://legaldatahunter.com/login ("Sign in or create your account") with GitHub, Google, Microsoft, SSO or email. No card is required.
+Anyone can create a free account ("Sign in or create your account") with GitHub, Google, Microsoft, SSO or email.
 
-**[Placeholder for Zach to confirm: whether to offer Cursor's reviewers a dedicated test account or extra credits.]**
+Reviewers can sign up for free at https://legaldatahunter.com/login with no card required, or email zach@legaldatahunter.com if they would like a dedicated test account or extra credits.
 
 ## Links
 

@@ -20,7 +20,7 @@ Comparative or multi-jurisdiction questions — e.g. "How do France, Germany, an
 3. **Case law**: `search(namespace="case_law")` in the source language; filter `court_tier=1` for established positions. Run jurisdictions in parallel.
 4. **Adversarial check (not optional)**: for each jurisdiction, a second `search` with contrary terms (negation, exceptions, reversals). Confirmation bias produces dangerously one-sided comparisons.
 5. **Doctrine (optional)**: `search(namespace="doctrine")` for official doctrine only — regulator guidance, ministry circulars, official interpretive notes (not academic or law-firm commentary).
-6. **Resolve + cite.** For every authority you cite, call `resolve_reference(reference, hint_country, hint_type)` to get the verified URL (passing `hint_country` roughly doubles resolution). **Never invent or construct a URL** — copy it from the API response.
+6. **Resolve + cite.** For every authority you cite, call `resolve_reference(reference, hint_country, hint_type)` to get the verified URL (passing `hint_country` substantially improves resolution, since most citation forms are ambiguous across jurisdictions). **Never invent or construct a URL** — copy it from the API response.
 7. **Synthesize.** Present a side-by-side comparison (table or jurisdiction-by-jurisdiction). **Flag divergences explicitly** — where positions differ across jurisdictions, that uncertainty is itself a risk factor.
 
 If results are weak, walk back up the discovery hierarchy (`discover_countries` → `discover_sources` → `get_filters`) rather than just rephrasing the query. See the **legal-research** skill for the full 8-step methodology and the **legal-citations** skill for the citation discipline.
